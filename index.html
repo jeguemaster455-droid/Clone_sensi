@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clonador de Sensi</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: #121212;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #222;
+        }
+
+        .platform-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            flex: 1;
+            padding: 25px 10px;
+            border: 2px solid #333; /* Borda padrão escura */
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Classe que o JavaScript vai adicionar ao clicar */
+        .option.active {
+            border-color: #ffcc00;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffcc00;
+        }
+
+        .btn-next {
+            width: 100%;
+            padding: 18px;
+            background-color: #ffcc00;
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="platform-selector">
+        <!-- Adicionei o evento onclick para mudar a seleção -->
+        <div class="option" id="btnAndroid" onclick="selectPlatform('android')">
+            ANDROID
+        </div>
+        <div class="option active" id="btnIos" onclick="selectPlatform('ios')">
+            iOS
+        </div>
+    </div>
+
+    <input type="text" id="modelo" placeholder="Digite o modelo (ex: iPhone 11)">
+
+    <button class="btn-next" onclick="proximoPasso()">Próximo Passo</button>
+</div>
+
+<script>
+    // Função para alternar entre as caixas de Android e iOS
+    function selectPlatform(platform) {
+        const btnAndroid = document.getElementById('btnAndroid');
+        const btnIos = document.getElementById('btnIos');
+        const input = document.getElementById('modelo');
+
+        if (platform === 'android') {
+            btnAndroid.classList.add('active');
+            btnIos.classList.remove('active');
+            input.placeholder = "Digite o modelo (ex: Samsung S23)";
+        } else {
+            btnIos.classList.add('active');
+            btnAndroid.classList.remove('active');
+            input.placeholder = "Digite o modelo (ex: iPhone 11)";
+        }
+    }
+
+    function proximoPasso() {
+        const modelo = document.getElementById('modelo').value;
+        if(modelo === "") {
+            alert("Por favor, digite o modelo do celular!");
+        } else {
+            alert("Buscando sensibilidade para: " + modelo);
+            // Aqui você pode redirecionar para a próxima página de famosos
+        }
+    }
+</script>
+
+</body>
+</html>
+
